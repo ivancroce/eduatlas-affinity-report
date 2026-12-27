@@ -141,7 +141,7 @@ The backend is deployed on Koyeb using Cloud Native Buildpacks (no Dockerfile ne
 
 1. Koyeb auto-detects the Java/Maven project and builds it
 2. Set the following environment variables in the Koyeb dashboard:
-   - `SERVER_PORT` (Koyeb typically uses 8000)
+   - `SERVER_PORT` (match the exposed port in Koyeb, currently `8080`)
    - `PG_USERNAME`, `PG_PASSWORD`, `JDBC_URI`
    - `JWT_SECRET`, `JWT_EXPIRATION`
    - `MAILGUN_API_KEY`, `MAILGUN_DOMAIN_NAME`, `MAILGUN_SENDER_EMAIL`
@@ -149,7 +149,11 @@ The backend is deployed on Koyeb using Cloud Native Buildpacks (no Dockerfile ne
 
 ### Database (Koyeb PostgreSQL)
 
-PostgreSQL is hosted on Koyeb's managed database service. The `JDBC_URI` is provided by Koyeb.
+Use the PostgreSQL provider's connection details for `JDBC_URI`, `PG_USERNAME`, and `PG_PASSWORD`. Keep the credentials in Koyeb's environment settings.
+
+If the Koyeb deployment log says the database quota is exceeded, open the database's detail page in Koyeb and check its usage statistics. The [free database instance](https://www.koyeb.com/docs/databases) has a monthly limit of five compute hours and a 1 GB storage limit. Once the existing database accepts connections again, redeploy the Koyeb service from `main`. Verify that `/api/countries/simple` returns a non-empty JSON list and that the Netlify site can generate a report.
+
+The connection pool closes idle connections and disables keepalive pings so an idle serverless database can suspend. If you configure a Koyeb HTTP health check, use a path that does not query PostgreSQL.
 
 ### Production URLs
 

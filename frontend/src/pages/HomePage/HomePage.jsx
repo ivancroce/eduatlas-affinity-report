@@ -12,6 +12,7 @@ const HomePage = () => {
   const [country1, setCountry1] = useState("");
   const [country2, setCountry2] = useState("");
   const [isFetchingCountries, setIsFetchingCountries] = useState(true);
+  const [countryLoadFailed, setCountryLoadFailed] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
 
@@ -22,9 +23,11 @@ const HomePage = () => {
   const fetchCountries = async () => {
     try {
       setIsFetchingCountries(true);
+      setCountryLoadFailed(false);
       const response = await api.get("/countries/simple");
       setCountries(response.data);
     } catch (error) {
+      setCountryLoadFailed(true);
       console.error("Error fetching countries:", error);
     } finally {
       setIsFetchingCountries(false);
@@ -78,6 +81,15 @@ const HomePage = () => {
             <Card className="shadow-lg border-0">
               <Card.Body className="p-5">
                 <h3 className="text-center mb-4 text-primary">Compare Degree Programs</h3>
+
+                {countryLoadFailed && (
+                  <Alert variant="warning">
+                    The country list is temporarily unavailable.{" "}
+                    <Button type="button" variant="outline-secondary" size="sm" onClick={fetchCountries}>
+                      Try again
+                    </Button>
+                  </Alert>
+                )}
 
                 <Row className="mb-4">
                   <Col md={5}>

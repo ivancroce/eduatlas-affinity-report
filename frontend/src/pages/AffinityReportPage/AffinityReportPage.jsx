@@ -10,7 +10,7 @@ import FeedbackModal from "../../components/FeedbackModal/FeedbackModal";
 import { useRef, useState, useEffect } from "react";
 import api from "../../api/axios";
 import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
+import { jsPDF } from "jspdf";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
